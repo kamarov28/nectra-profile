@@ -1,9 +1,9 @@
+/* Import Font Satoshi Variable */
+@import url('https://fonts.googleapis.com/css2?family=Satoshi:wght@300;400;500;700;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Import Font Satoshi Variable */
-@import url('https://fonts.googleapis.com/css2?family=Satoshi:wght@300;400;500;700;900&display=swap');
 
 @layer base {
   * {

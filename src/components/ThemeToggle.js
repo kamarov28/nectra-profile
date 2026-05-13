@@ -3,18 +3,17 @@
 import { useState, useEffect } from 'react'
 
 export default function ThemeToggle() {
-  const [isDark, setIsDark] = useState(true) // Default dark karena design kamu dark
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window === 'undefined') {
+      return true
+    }
+
+    return localStorage.getItem('theme') !== 'light'
+  }) // Default dark karena design kamu dark
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme')
-    if (savedTheme === 'light') {
-      setIsDark(false)
-      document.documentElement.classList.remove('dark')
-    } else {
-      setIsDark(true)
-      document.documentElement.classList.add('dark')
-    }
-  }, [])
+    document.documentElement.classList.toggle('dark', isDark)
+  }, [isDark])
 
   const toggleTheme = () => {
     if (!isDark) {

@@ -4,6 +4,67 @@ import { useContext, useState } from 'react'
 import { ThemeContext } from '@/app/layout'
 import Image from 'next/image'
 
+function ServiceCard({ service, expanded, onToggle, animationDelay, isDark }) {
+  return (
+    <div
+      onClick={() => onToggle(service.id)}
+      className={`cursor-pointer transition-all duration-300 rounded-2xl border backdrop-blur-sm animate-float ${
+        isDark
+          ? 'bg-white/10 border-white/20 hover:border-[#A7A2FF]/50 hover:shadow-lg'
+          : 'bg-white border-white/60 hover:border-[#A7A2FF]/70 hover:shadow-lg'
+      } ${expanded ? 'p-6' : 'p-4 md:p-5'}`}
+      style={{
+        animation: `float 3s ease-in-out infinite`,
+        animationDelay: animationDelay
+      }}
+    >
+      {/* Icon and Title */}
+      <div className="flex items-start gap-3 mb-3">
+        <div className={`w-10 h-10 md:w-12 md:h-12 rounded-lg flex items-center justify-center flex-shrink-0`}>
+          <Image
+            src={service.image}
+            alt={service.title}
+            width={48}
+            height={48}
+            className="object-contain"
+          />
+        </div>
+        <div className="flex-grow">
+          <h3 className={`text-sm md:text-base font-bold ${
+            isDark ? 'text-white' : 'text-[#17153B]'
+          }`}>
+            {service.title}
+          </h3>
+        </div>
+      </div>
+
+      {!expanded && (
+        <p className={`text-xs md:text-sm line-clamp-2 ${
+          isDark ? 'text-[#EAE9FD]/70' : 'text-[#2E236C]/70'
+        }`}>
+          {service.shortDesc}
+        </p>
+      )}
+
+      {expanded && (
+        <p className={`text-sm md:text-base leading-relaxed ${
+          isDark ? 'text-[#EAE9FD]/85' : 'text-[#2E236C]/85'
+        }`}>
+          {service.fullDesc}
+        </p>
+      )}
+
+      {!expanded && (
+        <p className={`text-xs md:text-sm mt-2 font-medium ${
+          isDark ? 'text-[#A7A2FF]' : 'text-[#433D8B]'
+        }`}>
+          Learn more
+        </p>
+      )}
+    </div>
+  )
+}
+
 export default function InteractiveServicesSection() {
   const { isDark } = useContext(ThemeContext)
   const [expandedCard, setExpandedCard] = useState(null)
@@ -42,68 +103,6 @@ export default function InteractiveServicesSection() {
   const leftTopService = services.find(s => s.id === 'website')
   const leftBottomService = services.find(s => s.id === 'network')
   const rightService = services.find(s => s.id === 'cctv')
-
-  const ServiceCard = ({ service, expanded, onToggle, animationDelay }) => (
-    <div
-      onClick={() => onToggle(service.id)}
-      className={`cursor-pointer transition-all duration-300 rounded-2xl border backdrop-blur-sm animate-float ${
-        isDark
-          ? 'bg-white/10 border-white/20 hover:border-[#A7A2FF]/50 hover:shadow-lg'
-          : 'bg-white border-white/60 hover:border-[#A7A2FF]/70 hover:shadow-lg'
-      } ${expanded ? 'p-6' : 'p-4 md:p-5'}`}
-      style={{
-        animation: `float 3s ease-in-out infinite`,
-        animationDelay: animationDelay
-      }}
-    >
-      {/* Icon and Title */}
-      <div className="flex items-start gap-3 mb-3">
-        <div className={`w-10 h-10 md:w-12 md:h-12 rounded-lg flex items-center justify-center flex-shrink-0`}>
-          <Image
-            src={service.image}
-            alt={service.title}
-            width={48}
-            height={48}
-            className="object-contain"
-          />
-        </div>
-        <div className="flex-grow">
-          <h3 className={`text-sm md:text-base font-bold ${
-            isDark ? 'text-white' : 'text-[#17153B]'
-          }`}>
-            {service.title}
-          </h3>
-        </div>
-      </div>
-
-      {/* Short Description */}
-      {!expanded && (
-        <p className={`text-xs md:text-sm line-clamp-2 ${
-          isDark ? 'text-[#EAE9FD]/70' : 'text-[#2E236C]/70'
-        }`}>
-          {service.shortDesc}
-        </p>
-      )}
-
-      {/* Full Description */}
-      {expanded && (
-        <p className={`text-sm md:text-base leading-relaxed ${
-          isDark ? 'text-[#EAE9FD]/85' : 'text-[#2E236C]/85'
-        }`}>
-          {service.fullDesc}
-        </p>
-      )}
-
-      {/* Learn more link */}
-      {!expanded && (
-        <p className={`text-xs md:text-sm mt-2 font-medium ${
-          isDark ? 'text-[#A7A2FF]' : 'text-[#433D8B]'
-        }`}>
-          Learn more
-        </p>
-      )}
-    </div>
-  )
 
   return (
     <section className={`py-20 md:py-28 lg:py-32 transition-colors duration-300 ${
@@ -147,6 +146,7 @@ export default function InteractiveServicesSection() {
               expanded={expandedCard === 'website'}
               onToggle={toggleCard}
               animationDelay="0s"
+              isDark={isDark}
             />
 
             <ServiceCard
@@ -154,6 +154,7 @@ export default function InteractiveServicesSection() {
               expanded={expandedCard === 'network'}
               onToggle={toggleCard}
               animationDelay="0.2s"
+              isDark={isDark}
             />
           </div>
 
@@ -182,6 +183,7 @@ export default function InteractiveServicesSection() {
               expanded={expandedCard === 'cctv'}
               onToggle={toggleCard}
               animationDelay="0.4s"
+              isDark={isDark}
             />
           </div>
         </div>
